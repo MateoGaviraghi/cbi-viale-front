@@ -8,7 +8,7 @@ export const SITE = {
   legalName: 'Centro Bioquímico Integral',
   tagline: 'Donde la ciencia y el cuidado se encuentran.',
   description:
-    'Centro Bioquímico Integral en Viale, Entre Ríos. Análisis clínicos, veterinarios, agro-alimentos, ambiental, medicina regenerativa y genética. Recibimos todas las obras sociales sin adicionales.',
+    'Centro Bioquímico Integral en Viale, Entre Ríos. Análisis clínicos, veterinarios, agro-alimentos, ambiental, medicina regenerativa y genética. Recibimos todas las obras sociales.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
   locale: 'es_AR',
   phases: 4,
@@ -46,7 +46,7 @@ export const CONTACT = {
   // beneficios destacados confirmados por el cliente
   features: [
     'Recibimos todas las obras sociales',
-    'Sin cobro de adicionales',
+    'Transparencia en tus estudios',
     'Extracciones a domicilio · Particulares',
   ],
 } as const

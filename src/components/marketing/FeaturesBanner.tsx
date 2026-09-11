@@ -1,12 +1,12 @@
 'use client'
 
-import { ShieldCheck, HomeIcon, Sparkles } from 'lucide-react'
+import { ShieldCheck, HomeIcon, ReceiptText } from 'lucide-react'
 import { Container } from '@/components/shared/Container'
 import { GoldRule } from '@/components/shared/GoldRule'
 import { StaggerGroup, StaggerItem } from '@/components/shared/StaggerGroup'
 
 // Franja institucional de beneficios — 3 diferenciadores confirmados por el
-// cliente: obras sociales sin adicionales, sin cargos extras, domicilio.
+// cliente: obras sociales, transparencia en importes, domicilio.
 const FEATURES = [
   {
     icon: ShieldCheck,
@@ -14,9 +14,9 @@ const FEATURES = [
     body: 'Recibimos a todos los afiliados. Trabajamos con las principales coberturas de la región.',
   },
   {
-    icon: Sparkles,
-    title: 'Sin cobro de adicionales',
-    body: 'Tu estudio no tiene costos ocultos. Lo que corresponde por tu cobertura es lo que pagás.',
+    icon: ReceiptText,
+    title: 'Transparencia en tus estudios',
+    body: 'Te informamos previamente cualquier importe que corresponda abonar de acuerdo con tu obra social, prepaga, plan o cobertura.',
   },
   {
     icon: HomeIcon,

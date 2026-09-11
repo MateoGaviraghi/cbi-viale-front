@@ -21,7 +21,7 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
       'Chequeos de rutina, perfiles hormonales, screening neonatal, diabetes, celiaquía, exudado vaginal, PRP y más — con equipamiento calibrado y personal bioquímico matriculado.',
     description: [
       'La Clínica Humana es nuestra área con mayor volumen y alcance. Cubrimos todo el espectro de estudios básicos y especializados — desde perfiles lipídicos y hepáticos de rutina hasta perfiles hormonales pro, screening de celiaquía y detección temprana de diabetes.',
-      'Recibimos todas las obras sociales sin cobro de adicionales y realizamos extracciones a domicilio para particulares. Resultados informados digitalmente y en copia impresa.',
+      'Recibimos todas las obras sociales y te informamos previamente cualquier importe que corresponda abonar según tu cobertura. Realizamos extracciones a domicilio para particulares. Resultados informados digitalmente y en copia impresa.',
     ],
     analyses: [
       // Chequeo de rutina
@@ -73,7 +73,7 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
       'Extracciones a domicilio disponibles para particulares — coordinar por WhatsApp.',
     ],
     includes:
-      'Extracción a cargo de personal bioquímico, informe digital y copia impresa, consulta de dudas post-resultado sin cargo. Recibimos todas las obras sociales sin cobro de adicionales.',
+      'Extracción a cargo de personal bioquímico, informe digital y copia impresa, consulta de dudas post-resultado sin cargo. Recibimos todas las obras sociales y te informamos previamente cualquier importe que corresponda abonar según tu cobertura.',
   },
 
   veterinaria: {
