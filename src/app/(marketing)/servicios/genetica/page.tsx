@@ -23,10 +23,10 @@ export const metadata = buildMetadata({
 })
 
 const PREPARATION: PreparationStep[] = [
-  { label: 'Avisar con anticipación para coordinar el turno.', icon: CalendarCheck },
+  { label: 'Avisar con anticipación para coordinar el turno: preparamos material especial para cada toma.', icon: CalendarCheck },
   { label: 'Se extrae 3 mL de sangre de cada parte y se toma muestra de hisopado bucal — rápido e indoloro.', icon: Droplet },
   { label: 'No requiere ayunas.', icon: Coffee },
-  { label: 'Horarios de toma de muestra: 7 a 13 hs y de 16 a 20 hs.', icon: Clock },
+  { label: 'Horarios de toma de muestra: 7 a 12 hs y de 16 a 19 hs, siempre con turno coordinado.', icon: Clock },
   { label: 'La madre y el presunto padre deben firmar el consentimiento informado.', icon: FileCheck },
   { label: 'Presentar documento de identidad original de cada participante. En menores: acompañados por el adulto a cargo con documentación.', icon: CreditCard },
 ]

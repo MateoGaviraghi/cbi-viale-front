@@ -12,7 +12,7 @@ export function NosotrosHero() {
     <section className="relative bg-white border-b border-line">
       <div className="grid grid-cols-1 lg:grid-cols-2 lg:items-stretch lg:min-h-[640px]">
 
-        {/* Placeholder — foto del equipo (Nahir + Gonzalo) pendiente.
+        {/* Placeholder — foto del equipo pendiente.
             Mobile: arriba 4/3 con fade-bottom. Desktop: derecha con fade-left */}
         <div
           className="relative order-first lg:order-last aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full bg-gold-800 overflow-hidden"
@@ -42,7 +42,7 @@ export function NosotrosHero() {
               Foto del equipo
             </p>
             <p className="mt-4 max-w-xs font-sans text-xs sm:text-sm text-gold-100/70 leading-relaxed">
-              Acá va una foto de Nahir y Gonzalo juntos — espacio reservado hasta recibirla.
+              Acá va una foto del equipo — espacio reservado hasta recibirla.
             </p>
           </div>
 

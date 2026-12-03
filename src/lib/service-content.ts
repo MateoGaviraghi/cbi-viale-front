@@ -214,10 +214,10 @@ export const SERVICE_CONTENT: Record<ServiceSlug, ServiceContent> = {
     audience:
       'Particulares, familias, abogados, juzgados y organismos estatales que requieran establecer filiación biológica con validez legal o informativa.',
     preparation: [
-      'Avisar con anticipación para coordinar el turno.',
+      'Avisar con anticipación para coordinar el turno: preparamos material especial para cada toma.',
       'Se extrae 3 mL de sangre de cada parte y se toma muestra de hisopado bucal — rápido e indoloro.',
       'No requiere ayunas.',
-      'Horarios de toma de muestra: 7 a 13 hs y de 16 a 20 hs.',
+      'Horarios de toma de muestra: 7 a 12 hs y de 16 a 19 hs, siempre con turno coordinado.',
       'La madre y el presunto padre deben firmar el consentimiento informado.',
       'Presentar documento de identidad original de cada participante. En menores: acompañados por el adulto a cargo con documentación.',
     ],

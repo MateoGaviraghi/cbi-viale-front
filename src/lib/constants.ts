@@ -38,9 +38,10 @@ export const CONTACT = {
   email: 'contacto@cbiviale.com.ar',
   instagram: 'https://www.instagram.com/cbi_viale',
   hours: [
-    // horarios confirmados desde material oficial de IG del cliente
-    { day: 'Lunes a viernes', range: '07:00 – 12:00  ·  14:00 – 18:00' },
-    { day: 'Sábados', range: '08:00 – 12:00' },
+    // horarios confirmados por el cliente (dic 2026). "Lunes a viernes" lleva U+00A0 y
+    // cada "–" lleva U+00A0 + U+2060 a los lados: el rango nunca se corta al medio.
+    { day: 'Lunes a viernes', range: '07:00 ⁠–⁠ 12:00 ·  16:00 ⁠–⁠ 19:00' },
+    { day: 'Sábados', range: '08:00 ⁠–⁠ 12:00' },
     { day: 'Domingos', range: 'Cerrado' },
   ],
   // beneficios destacados confirmados por el cliente

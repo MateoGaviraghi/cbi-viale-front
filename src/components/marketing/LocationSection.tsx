@@ -77,7 +77,7 @@ export function LocationSection() {
                 </span>
               </InfoRow>
               <InfoRow icon={<Clock size={16} strokeWidth={1.5} />} label="Horarios">
-                Lun–Vie 07:00–12:00 · 14:00–18:00
+                Lun–Vie 07:00–12:00 · 16:00–19:00
                 <br />
                 <span className="text-ink-muted">Sáb 08:00–12:00 · Dom cerrado</span>
               </InfoRow>
