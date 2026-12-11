@@ -11,5 +11,11 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cbi-viale-front" }],
+  // Dirección pública del back (no es un secreto). La leen los Server Components
+  // del panel en tiempo de ejecución; el rewrite /api/v1/* la toma al armar.
+  "vars": {
+    "API_URL": "https://cbivialeback-production.up.railway.app",
+    "NEXT_PUBLIC_SITE_URL": "https://cbiviale.com.ar"
+  },
   "observability": { "enabled": true }
 }
