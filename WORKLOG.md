@@ -8,12 +8,12 @@ Registro de estado del front. La sección ESTADO se sobrescribe en cada `/cerrar
 
 | Campo | Valor |
 |---|---|
-| Tarea actual | Migración del front de Vercel a Cloudflare Workers. Publicado en `workers.dev`; el dominio espera que NIC Argentina publique los nameservers de Cloudflare. |
-| Status real | `https://cbiviale.com.ar` CAÍDO desde antes del 2026-12-11 (Vercel: `402 DEPLOYMENT_DISABLED`). Front vivo en `https://cbi-viale-front.nodotech-dev.workers.dev` (Worker `cbi-viale-front`, cuenta Cloudflare de Nodotech). Back sin cambios en Railway. Rama local `cloudflare` (3 commits), sin push; `main` sin tocar. |
+| Tarea actual | Migración del front de Vercel a Cloudflare Workers: hecha. El dominio ya apunta a Cloudflare. |
+| Status real | En producción en `https://cbiviale.com.ar` sobre Cloudflare Workers (Worker `cbi-viale-front`, cuenta de Nodotech; zona activa desde 2026-12-11 10:15). Back sin cambios en Railway. Rama `cloudflare` pusheada; `main` sin tocar (sigue con Next 14). |
 | Último chat | 2026-12-11 |
-| Espera de Mateo | OK para pushear la rama `cloudflare` y pasarla a `main`. Mirar el sitio en el celular. Decidir si el back también se va de Railway. |
-| Espera de terceros | NIC Argentina: que la delegación pase de `ns1/ns2.donweb.com` a `annabel/kaiser.ns.cloudflare.com` (cambio guardado en DonWeb el 2026-12-11). Foto del equipo para Nosotros, del cliente. |
-| Próxima acción | Cuando la zona de Cloudflare pase a activa: probar `cbiviale.com.ar` (inicio, turnero, login del panel, `www` redirige), confirmar en Resend que el dominio sigue verificado y sacar el dominio del proyecto de Vercel. |
+| Espera de Mateo | OK para pasar la rama `cloudflare` a `main`. Mirar el sitio en el celular y probar el login del panel. Decidir si el back también se va de Railway. |
+| Espera de terceros | Foto del equipo para Nosotros, del cliente. |
+| Próxima acción | Pasar `cloudflare` a `main` con OK; sacar el dominio del proyecto de Vercel; probar login y un formulario reales; confirmar en el panel de Resend que el dominio sigue verificado; armar la skill de verificación. |
 | Qué no se toca | Reglas de `AvailabilityRule` en prod (D-002). Nunca publicar desde esta carpeta: `public/info-cbi-viale/` e `public/images-cbi/` son material privado fuera de git (D-003). |
 | Publicación | 2026-12-11 · `fca59a4` · versión `262b1797` del Worker · vuelve a la versión `e81c6841` (mismo código sin las imágenes WebP). Vercel ya no sirve de vuelta atrás: está deshabilitado. |
 | Radar de seguridad | 2026-12-11 (parcial: `npm audit` de front y back; sin revisar Dependabot ni avisos por paquete). Back: 3 críticas y 13 altas pendientes, `engines` admite Node 20 sin soporte. Front después de subir a Next 15: sin volver a correr. |
@@ -38,6 +38,10 @@ Registro de estado del front. La sección ESTADO se sobrescribe en cada `/cerrar
 - `tsc --noEmit` OK · lint con 4 advertencias que ya estaban · build OK.
 - En `workers.dev`: 12 rutas 200, `/admin` redirige a `/login`, `/api/v1/*` llega al back, cabeceras de seguridad, material privado en 404. Mirado en Chrome a 1440 y 1920.
 - **Sin verificar:** vista de celular, login real del panel, envío de formularios, chequeo de saltos de línea, el sitio en el dominio real, si el límite de intentos del back cuenta por visitante o por la IP de Cloudflare.
+
+**Dominio (10:52)**
+- NIC Argentina publicó los nameservers de Cloudflare cerca de las 10:15 (guardados en DonWeb ~09:08). Zona activa. Probado contra la IP de Cloudflare: 12 rutas 200, `/admin` → `/login`, `www` → dominio (308), `http` → `https` (301), certificado Let's Encrypt hasta 2027-03-11, registros de Resend y Google respondiendo igual que antes.
+- Algunos DNS (8.8.8.8) siguieron devolviendo la IP de Vercel por caché: el registro viejo tenía TTL de 4 horas.
 
 **Hallazgos sin arreglar**
 - `/servicios/agro-alimentos` pide `catalogo.jpg` y `preparacion.jpg`, y la metadata pide `/og-default.jpg`: ninguno existe en el repo (404 desde antes).
