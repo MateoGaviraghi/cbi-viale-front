@@ -10,7 +10,7 @@ export default async function MetricasPage() {
   let stats: AdminStats | null = null
   let denied = false
   try {
-    const res = await api.admin.getStats(cookies().toString())
+    const res = await api.admin.getStats((await cookies()).toString())
     stats = res.data
   } catch (err) {
     if (err instanceof ApiError && err.statusCode === 403) denied = true

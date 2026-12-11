@@ -33,7 +33,7 @@ function formatDate(iso: string) {
 }
 
 export default async function ConsentimientosPage() {
-  const cookieHeader = cookies().toString()
+  const cookieHeader = (await cookies()).toString()
 
   let consents: AdminConsent[] = []
   let meta: ApiMeta | undefined

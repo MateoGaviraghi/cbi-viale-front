@@ -4,6 +4,10 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
+    // En Cloudflare Workers no existe el optimizador de imágenes de Vercel.
+    // Sin el binding IMAGES de Cloudflare las imágenes se sirven tal cual están
+    // en public/ (ya vienen comprimidas). Si se suma el binding, quitar esta línea.
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },

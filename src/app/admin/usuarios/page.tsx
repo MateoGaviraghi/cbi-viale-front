@@ -6,7 +6,7 @@ import { UsersManager } from './UsersManager'
 export const dynamic = 'force-dynamic'
 
 export default async function UsuariosPage() {
-  const cookieHeader = cookies().toString()
+  const cookieHeader = (await cookies()).toString()
 
   const [users, me] = await Promise.all([
     api.users.list({ pageSize: 100 }, cookieHeader),

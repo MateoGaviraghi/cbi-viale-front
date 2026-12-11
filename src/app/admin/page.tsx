@@ -8,7 +8,7 @@ import { GoldRule } from '@/components/shared/GoldRule'
 export const dynamic = 'force-dynamic'
 
 export default async function AdminDashboardPage() {
-  const cookieHeader = cookies().toString()
+  const cookieHeader = (await cookies()).toString()
   const { data: user } = await api.auth.me(cookieHeader)
 
   // Las métricas requieren viewAnalytics; sin ese permiso, el dashboard se

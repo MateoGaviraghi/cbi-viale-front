@@ -1,0 +1,15 @@
+{
+  // Front de CBI Viale en Cloudflare Workers con @opennextjs/cloudflare.
+  // El build se arma SIEMPRE desde un clon limpio de git: la carpeta de trabajo
+  // tiene material privado del cliente en public/ (info-cbi-viale, images-cbi)
+  // que está fuera de git y no puede publicarse.
+  // API_URL y NEXT_PUBLIC_SITE_URL se definen al armar (no son secretos).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cbi-viale-front",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cbi-viale-front" }],
+  "observability": { "enabled": true }
+}

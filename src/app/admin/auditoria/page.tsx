@@ -22,7 +22,7 @@ export default async function AuditoriaPage() {
   let unavailable = false
 
   try {
-    const res = await api.admin.listAuditLogs({ pageSize: 100 }, cookies().toString())
+    const res = await api.admin.listAuditLogs({ pageSize: 100 }, (await cookies()).toString())
     logs = res.data
   } catch (err) {
     // Si el endpoint de lectura aún no existe en el back, mostramos un estado

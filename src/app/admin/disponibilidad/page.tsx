@@ -7,7 +7,7 @@ import { AvailabilityManager } from './AvailabilityManager'
 export const dynamic = 'force-dynamic'
 
 export default async function DisponibilidadPage() {
-  const cookieHeader = cookies().toString()
+  const cookieHeader = (await cookies()).toString()
 
   const [services, rules, blocked] = await Promise.all([
     api.services.list(cookieHeader),

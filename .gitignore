@@ -47,3 +47,8 @@ next-env.d.ts
 # material privado del cliente (screenshots e imágenes sin procesar)
 public/info-cbi-viale/
 public/images-cbi/
+
+# cloudflare (OpenNext)
+.open-next/
+.wrangler/
+.dev.vars

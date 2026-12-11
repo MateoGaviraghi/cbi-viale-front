@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   try {
-    const res = await api.auth.me(cookies().toString())
+    const res = await api.auth.me((await cookies()).toString())
     return <AdminShell user={res.data}>{children}</AdminShell>
   } catch (err) {
     // 401/403 (sin sesión / sin permiso) y 429 (rate-limit del back, p.ej. flood

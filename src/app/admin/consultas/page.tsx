@@ -7,7 +7,7 @@ import type { FormSubmission, ApiMeta } from '@/lib/api/types'
 export const dynamic = 'force-dynamic'
 
 export default async function ConsultasPage() {
-  const cookieHeader = cookies().toString()
+  const cookieHeader = (await cookies()).toString()
 
   let consultas: FormSubmission[] = []
   let meta: ApiMeta | undefined
