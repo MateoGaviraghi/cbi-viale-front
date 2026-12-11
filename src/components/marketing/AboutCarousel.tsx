@@ -26,37 +26,37 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    src: '/home/IMG_1328.jpg',
+    src: '/home/IMG_1328.webp',
     alt: 'Sala de espera del Centro Bioquímico Integral en Viale',
     caption: 'Recepción',
   },
   {
-    src: '/home/IMG_1334.jpg',
+    src: '/home/IMG_1334.webp',
     alt: 'Sala de espera con vista al frente del local — CBI Viale',
     caption: 'Sala de espera',
   },
   {
-    src: '/home/IMG_1330.jpg',
+    src: '/home/IMG_1330.webp',
     alt: 'Sector de recepción y atención al paciente — CBI Viale',
     caption: 'Atención al paciente',
   },
   {
-    src: '/home/IMG_1331.jpg',
+    src: '/home/IMG_1331.webp',
     alt: 'Identidad institucional del Centro Bioquímico Integral',
     caption: 'Identidad CBI',
   },
   {
-    src: '/servicios/clinica-humana/2.png',
+    src: '/servicios/clinica-humana/2.webp',
     alt: 'Procesamiento de muestra clínica — CBI Viale',
     caption: 'Clínica humana',
   },
   {
-    src: '/servicios/veterinaria/cultivos.jpg',
+    src: '/servicios/veterinaria/cultivos.webp',
     alt: 'Cultivos microbiológicos veterinarios — CBI Viale',
     caption: 'Veterinaria',
   },
   {
-    src: '/servicios/ambiental/IMG_0160.PNG',
+    src: '/servicios/ambiental/IMG_0160.webp',
     alt: 'Toma de muestra de agua para análisis ambiental — CBI Viale',
     caption: 'Ambiental',
   },

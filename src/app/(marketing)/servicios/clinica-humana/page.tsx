@@ -175,7 +175,7 @@ export default function Page() {
             }}
           >
             <Image
-              src="/servicios/clinica-humana/1.png"
+              src="/servicios/clinica-humana/1.webp"
               alt="Bioquímica trabajando con micropipeta y microscopio — laboratorio CBI Viale"
               fill
               className="object-cover"
@@ -379,7 +379,7 @@ export default function Page() {
             <FadeIn className="hidden sm:block sm:col-span-1 lg:col-span-2" delay={0.42}>
               <div className="relative h-full min-h-[220px] bg-white overflow-hidden">
                 <Image
-                  src="/servicios/clinica-humana/2.png"
+                  src="/servicios/clinica-humana/2.webp"
                   alt="Procesamiento de muestra clínica — laboratorio CBI Viale"
                   fill
                   className="object-cover object-center"
@@ -467,7 +467,7 @@ export default function Page() {
             <FadeIn className="lg:col-span-5 order-1 lg:order-2" delay={0.08}>
               <div className="relative aspect-[4/3] sm:aspect-square lg:aspect-[5/6] bg-beige">
                 <Image
-                  src="/servicios/clinica-humana/4.png"
+                  src="/servicios/clinica-humana/4.webp"
                   alt="Antibiograma en placa de cultivo — laboratorio CBI Viale"
                   fill
                   className="object-cover object-center"
@@ -506,7 +506,7 @@ export default function Page() {
 
               <div className="relative aspect-[4/3] bg-beige">
                 <Image
-                  src="/servicios/clinica-humana/3.png"
+                  src="/servicios/clinica-humana/3.webp"
                   alt="Frascos de urocultivo y tirilla de orina — CBI Viale"
                   fill
                   className="object-cover object-center"
@@ -648,7 +648,7 @@ export default function Page() {
 
               <div className="relative aspect-[4/3] bg-beige">
                 <Image
-                  src="/servicios/clinica-humana/5.png"
+                  src="/servicios/clinica-humana/5.webp"
                   alt="Centrífuga y tirilla de análisis de orina — CBI Viale"
                   fill
                   className="object-cover object-center"

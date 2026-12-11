@@ -94,7 +94,7 @@ export default function Page() {
             }}
           >
             <Image
-              src="/servicios/veterinaria/hero.jpg"
+              src="/servicios/veterinaria/hero.webp"
               alt="Laboratorio veterinario CBI Viale — procesamiento de muestras derivadas"
               fill
               className="object-cover object-center"
@@ -239,7 +239,7 @@ export default function Page() {
               <FadeIn delay={0.1}>
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-beige">
                   <Image
-                    src="/servicios/veterinaria/tubos.jpg"
+                    src="/servicios/veterinaria/tubos.webp"
                     alt="Muestras de laboratorio veterinario — CBI Viale"
                     fill
                     className="object-cover"
@@ -304,7 +304,7 @@ export default function Page() {
               <FadeIn>
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-beige">
                   <Image
-                    src="/servicios/veterinaria/cultivos.jpg"
+                    src="/servicios/veterinaria/cultivos.webp"
                     alt="Procesamiento de muestras en laboratorio — CBI Viale"
                     fill
                     className="object-cover"

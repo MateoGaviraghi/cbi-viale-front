@@ -130,7 +130,7 @@ export default function Page() {
             }}
           >
             <Image
-              src="/servicios/ambiental/phmetro.png"
+              src="/servicios/ambiental/phmetro.webp"
               alt="Medición de pH en muestra de agua — laboratorio CBI Viale"
               fill
               className="object-cover"
@@ -341,7 +341,7 @@ export default function Page() {
             <FadeIn className="hidden sm:block sm:col-span-1 lg:col-span-2" delay={0.32}>
               <div className="relative h-full min-h-[220px] bg-white overflow-hidden">
                 <Image
-                  src="/servicios/ambiental/wmremove-transformed.png"
+                  src="/servicios/ambiental/wmremove-transformed.webp"
                   alt="Análisis ambientales — laboratorio CBI Viale"
                   fill
                   className="object-cover object-center"
@@ -470,7 +470,7 @@ export default function Page() {
             <FadeIn className="lg:col-span-5 order-1 lg:order-2" delay={0.08}>
               <div className="relative aspect-[4/5] sm:aspect-[3/4] bg-beige">
                 <Image
-                  src="/servicios/ambiental/IMG_0160.PNG"
+                  src="/servicios/ambiental/IMG_0160.webp"
                   alt="Toma de muestra de agua para análisis ambiental — CBI Viale"
                   fill
                   className="object-cover object-center"

@@ -73,7 +73,7 @@ export default function Page() {
             }}
           >
             <Image
-              src="/servicios/agro-alimentos/hero-agro-alimentos.png"
+              src="/servicios/agro-alimentos/hero-agro-alimentos.webp"
               alt="Análisis agroalimentarios — laboratorio CBI Viale"
               fill
               className="object-cover object-center"

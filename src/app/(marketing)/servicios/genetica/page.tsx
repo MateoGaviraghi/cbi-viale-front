@@ -62,7 +62,7 @@ export default function Page() {
             }}
           >
             <Image
-              src="/servicios/genetica/hero-genetica.png"
+              src="/servicios/genetica/hero-genetica.webp"
               alt="Estudios genéticos y de filiación — laboratorio CBI Viale"
               fill
               className="object-cover object-center"
