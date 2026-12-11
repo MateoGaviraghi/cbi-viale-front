@@ -8,19 +8,42 @@ Registro de estado del front. La sección ESTADO se sobrescribe en cada `/cerrar
 
 | Campo | Valor |
 |---|---|
-| Tarea actual | Ninguna en curso. Cerrada la baja de Gonzalo Alvarez + horarios nuevos + apertura del turnero. |
-| Status real | En producción (`https://cbiviale.com.ar`, Vercel, deploy automático desde `main`). Front `5b105f7` y back `9cde2c0` pusheados a `main`. |
-| Último chat | 2026-12-03 |
-| Espera de Mateo | Nada bloqueante. Opcional: decidir si se arreglan los cortes de línea viejos de Nosotros (OQ-001). |
-| Espera de terceros | Nada. La foto del equipo para el hero de Nosotros sigue pendiente del cliente (placeholder «Foto del equipo»). |
-| Próxima acción | Cuando salga el primer mail real del sistema (turno o formulario), mirar que el pie diga `Lun–Vie 07:00–12:00 y 16:00–19:00 · Sáb 08:00–12:00`. Si no, revisar que Railway haya deployado `9cde2c0` del back. |
-| Qué no se toca | Las reglas de `AvailabilityRule` en prod (cargadas 2026-12-03, ver D-002): se cambian desde Panel admin → Disponibilidad, no por SQL. |
-| Radar de seguridad | Sin fecha registrada: nunca corrió el radar en este repo. |
-| Auditoría de código | Hay `AUDITORIA-SISTEMA.md` (sin trackear, fecha no registrada aquí). |
+| Tarea actual | Migración del front de Vercel a Cloudflare Workers. Publicado en `workers.dev`; el dominio espera que NIC Argentina publique los nameservers de Cloudflare. |
+| Status real | `https://cbiviale.com.ar` CAÍDO desde antes del 2026-12-11 (Vercel: `402 DEPLOYMENT_DISABLED`). Front vivo en `https://cbi-viale-front.nodotech-dev.workers.dev` (Worker `cbi-viale-front`, cuenta Cloudflare de Nodotech). Back sin cambios en Railway. Rama local `cloudflare` (3 commits), sin push; `main` sin tocar. |
+| Último chat | 2026-12-11 |
+| Espera de Mateo | OK para pushear la rama `cloudflare` y pasarla a `main`. Mirar el sitio en el celular. Decidir si el back también se va de Railway. |
+| Espera de terceros | NIC Argentina: que la delegación pase de `ns1/ns2.donweb.com` a `annabel/kaiser.ns.cloudflare.com` (cambio guardado en DonWeb el 2026-12-11). Foto del equipo para Nosotros, del cliente. |
+| Próxima acción | Cuando la zona de Cloudflare pase a activa: probar `cbiviale.com.ar` (inicio, turnero, login del panel, `www` redirige), confirmar en Resend que el dominio sigue verificado y sacar el dominio del proyecto de Vercel. |
+| Qué no se toca | Reglas de `AvailabilityRule` en prod (D-002). Nunca publicar desde esta carpeta: `public/info-cbi-viale/` e `public/images-cbi/` son material privado fuera de git (D-003). |
+| Publicación | 2026-12-11 · `fca59a4` · versión `262b1797` del Worker · vuelve a la versión `e81c6841` (mismo código sin las imágenes WebP). Vercel ya no sirve de vuelta atrás: está deshabilitado. |
+| Radar de seguridad | 2026-12-11 (parcial: `npm audit` de front y back; sin revisar Dependabot ni avisos por paquete). Back: 3 críticas y 13 altas pendientes, `engines` admite Node 20 sin soporte. Front después de subir a Next 15: sin volver a correr. |
+| Auditoría de código | Sin fecha. Hay `AUDITORIA-SISTEMA.md` (sin trackear, 2026-06-01). |
 
 ---
 
 ## REGISTRO
+
+### 2026-12-11 — Migración del front a Cloudflare Workers (sitio caído en Vercel)
+
+**Pedido** (literal): «neceistamos migrar le sistema a cloudflare urgnete». Respuestas: «GO-AHEAD front» (solo el front; el back sigue en Railway), «Ok, publicá», «Yo» (él cambia los nameservers en DonWeb), «quiero que este todo listo».
+
+**Hecho**
+- Next 14.2.15 → 15.5.29, React 18 → 19.2.9, framer-motion 11.11.4 → 11.18.2, `@opennextjs/cloudflare` 1.20.20 y `wrangler` 4.170.0. `cookies()` asincrónico en los 8 archivos de `src/app/admin/`.
+- `wrangler.jsonc`, `open-next.config.ts`, scripts `cf:build`/`cf:preview`/`cf:publicar`; `images.unoptimized` en `next.config.mjs`.
+- 20 fotos en uso de más de 400 KB pasadas a WebP (50,5 MB → 2,2 MB) y sus referencias actualizadas.
+- Worker publicado desde un clon limpio. Zona `cbiviale.com.ar` creada en Cloudflare (pendiente), con los registros de Resend y Google copiados de DonWeb, dominio conectado al Worker, `www` → dominio con 308 y HTTPS forzado.
+- Mateo cargó los nameservers de Cloudflare en DonWeb.
+
+**Verificado**
+- `tsc --noEmit` OK · lint con 4 advertencias que ya estaban · build OK.
+- En `workers.dev`: 12 rutas 200, `/admin` redirige a `/login`, `/api/v1/*` llega al back, cabeceras de seguridad, material privado en 404. Mirado en Chrome a 1440 y 1920.
+- **Sin verificar:** vista de celular, login real del panel, envío de formularios, chequeo de saltos de línea, el sitio en el dominio real, si el límite de intentos del back cuenta por visitante o por la IP de Cloudflare.
+
+**Hallazgos sin arreglar**
+- `/servicios/agro-alimentos` pide `catalogo.jpg` y `preparacion.jpg`, y la metadata pide `/og-default.jpg`: ninguno existe en el repo (404 desde antes).
+- `back/PROJECT-BRAIN.md` nombra `src/cron/`: no existe; no hay recordatorios de turno programados.
+
+**Commits** (rama `cloudflare`, sin push): `56d8882`, `d2613cc`, `fca59a4`.
 
 ### 2026-12-03 — Baja de Gonzalo Alvarez, horarios nuevos y turnero abierto
 
